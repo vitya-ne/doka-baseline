@@ -298,6 +298,7 @@ export class DokaBaseline extends LitElement {
 
     fetchData = new Task(this, {
         task: async ([id], { signal }) => {
+            if (!id) return {};
             const url = `https://api.webstatus.dev/v1/features/${id}`;
             const response = await fetch(url, { signal, cache: 'force-cache' });
 
