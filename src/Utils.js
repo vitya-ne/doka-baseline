@@ -113,6 +113,7 @@ const getBaselineDates = baseline => {
               year: 'numeric',
               month: 'long',
               day: 'numeric',
+              timeZone: 'UTC',
           }).format(new Date(dateStr))
         : '';
 
