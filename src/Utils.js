@@ -73,9 +73,12 @@ const getStatusMessages = (supportStatus = statusTypes.NO_DATA) => {
 };
 
 const getAriaLabel = obj => {
-    const { badge, supportStatus, implementations, dates, loading } = obj;
+    const { badge, supportStatus, implementations, dates, loading, showYear } =
+        obj;
 
-    const labelPar1 = [badge, dates?.year].filter(Boolean).join(' ');
+    const labelPar1 = [badge, showYear && dates?.year]
+        .filter(Boolean)
+        .join(' ');
 
     if (loading) {
         return labelPar1;
