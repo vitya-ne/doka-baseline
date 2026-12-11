@@ -41,8 +41,11 @@ const getImplementations = versions => {
 };
 
 const parseObjFromStr = (str = '') => {
-    const validJson = str.replace(/'/g, '"');
-    return JSON.parse(validJson);
+    try {
+        return JSON.parse(str);
+    } catch (err) {
+        return {};
+    }
 };
 
 const EMPTY_BASELINE_OBJ = {
