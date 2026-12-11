@@ -78,7 +78,7 @@ export class DokaBaseline extends LitElement {
                 font-style: normal;
                 border-radius: 8px;
 
-                details:open {
+                details[open] {
                     padding-bottom: 1px;
 
                     .browser-version {
