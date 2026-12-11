@@ -10,6 +10,13 @@ const DEFAULT = {
     implementation: implementationTypes.NOT_SUPPORTED,
 };
 
+const VALID_STATUS_TYPES = [
+    statusTypes.LIMITED,
+    statusTypes.NEWLY,
+    statusTypes.WIDELY,
+    statusTypes.NO_DATA,
+];
+
 const getBrowserImplementationList = (
     implementations,
     defaultData = DEFAULT.implementation,
@@ -55,6 +62,13 @@ const LOADING_BASELINE_OBJ = {
     loading: true,
 };
 
+const getStatusMessages = (supportStatus = statusTypes.NO_DATA) => {
+    const type = VALID_STATUS_TYPES.includes(supportStatus)
+        ? supportStatus
+        : statusTypes.NO_DATA;
+    return messages[type];
+};
+
 const getAriaLabel = obj => {
     const { badge, supportStatus, implementations, dates, loading } = obj;
 
@@ -86,9 +100,10 @@ const getDescription = obj => {
     if (loading) return {};
 
     const { fullDate } = dates;
+    const { description } = getStatusMessages(supportStatus);
 
     const result = {
-        text: `${messages[supportStatus].description}${fullDate ? ` ${messages.date} ${fullDate}` : '.'}`,
+        text: `${description}${fullDate ? ` ${messages.date} ${fullDate}` : '.'}`,
         ...(supportStatus !== statusTypes.NO_DATA && {
             featureLink: `https://web-platform-dx.github.io/web-features-explorer/features/${id}/`,
             featureLinkText: messages.featureLinkText,
@@ -151,7 +166,8 @@ export const transformToBaselineObject = responseData => {
     } = responseData;
 
     const supportStatus = baseline.status || statusTypes.NO_DATA;
-    const badge = messages[supportStatus].badge;
+
+    const { badge } = getStatusMessages(supportStatus);
     const dates = getBaselineDates(baseline);
 
     const data = {
@@ -181,7 +197,7 @@ export const parseBaselineObject = baselineData => {
 
     const supportStatus = status || statusTypes.NO_DATA;
 
-    const badge = messages[supportStatus].badge;
+    const { badge } = getStatusMessages(supportStatus);
     const dates =
         supportStatus === statusTypes.NEWLY ||
         supportStatus === statusTypes.WIDELY

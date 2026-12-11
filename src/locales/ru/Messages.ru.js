@@ -28,7 +28,6 @@ export const messages = {
         firefox: 'Поддерживается в Firefox',
         safari: 'Поддерживается в Safari',
     },
-
     supportedStatus: {
         available: 'да',
         unavailable: 'нет',
