@@ -77,15 +77,27 @@
                 Code
                 <pre><code class="language-html">
     &lt;doka-baseline
-        statusInfo="limited"
-        dateInfo="2026-01-13"
-        versionsInfo="${JSON.stringify({ chrome: '114' })}"
+        statusInfo="widely"
+        versionsInfo='{"safari": "16.4" }'
     &gt&lt;/doka-baseline&gt
             </code></pre>
                 <doka-baseline
-                    status-info="limited"
-                    versions-info="${JSON.stringify({ chrome: '114' })}"
-                    date-info="2023-06-01"
+                    statusInfo="widely"
+                    versionsInfo='{"safari": "16.4" }'
+                ></doka-baseline>
+            </div>
+
+            <div class="item">
+                Code
+                <pre><code class="language-html">
+    &lt;doka-baseline
+        statusInfo="widely"
+        versionsInfo='{"chrome":}'
+    &gt&lt;/doka-baseline&gt
+            </code></pre>
+                <doka-baseline
+                    statusInfo="widely"
+                    versionsInfo='{"chrome": }'
                 ></doka-baseline>
             </div>
         </div>

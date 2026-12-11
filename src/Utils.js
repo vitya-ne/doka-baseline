@@ -27,10 +27,22 @@ const getBrowserImplementationList = (
     }));
 };
 
+const isValidVersion = versionStr => {
+    if (typeof versionStr !== 'string') {
+        return false;
+    }
+    const trimStr = versionStr.trim();
+
+    if (trimStr === '' || trimStr === '0') {
+        return false;
+    }
+    return true;
+};
+
 const getImplementations = versions => {
     return browserNameList.reduce((acc, browserName) => {
         const version = versions[browserName];
-        if (version) {
+        if (isValidVersion(version)) {
             acc[browserName] = {
                 status: implementationStatusTypes.YES,
                 version,
@@ -65,10 +77,13 @@ const LOADING_BASELINE_OBJ = {
     loading: true,
 };
 
-const getStatusMessages = (supportStatus = statusTypes.NO_DATA) => {
-    const type = VALID_STATUS_TYPES.includes(supportStatus)
+const getStatusType = (supportStatus = statusTypes.NO_DATA) =>
+    VALID_STATUS_TYPES.includes(supportStatus)
         ? supportStatus
         : statusTypes.NO_DATA;
+
+const getStatusMessages = supportStatus => {
+    const type = getStatusType(supportStatus);
     return messages[type];
 };
 
@@ -114,7 +129,7 @@ const getDescription = obj => {
             featureLink: `https://web-platform-dx.github.io/web-features-explorer/features/${id}/`,
             featureLinkText: messages.featureLinkText,
         }),
-        ...(specification && {
+        ...(specification?.links && {
             specLinks: specification.links.map(item => item.link),
             specLinkText: messages.specLinkText,
         }),
@@ -125,6 +140,13 @@ const getDescription = obj => {
 
 const getBaselineDates = baseline => {
     const { low_date: lowDateStr, high_date: highDateStr, date } = baseline;
+
+    if (!lowDateStr && !highDateStr && !date) {
+        return {
+            fullDate: '',
+            year: '',
+        };
+    }
 
     const dateStr = highDateStr ?? lowDateStr ?? date;
 
@@ -168,10 +190,14 @@ export const transformToBaselineObject = responseData => {
         baseline,
         browser_implementations: implementations = {},
         feature_id: id,
-        spec: specification = {},
+        spec: specification = null,
     } = responseData;
 
-    const supportStatus = baseline.status || statusTypes.NO_DATA;
+    const supportStatus = getStatusType(baseline.status);
+
+    const hasBaseSupport =
+        supportStatus === statusTypes.NEWLY ||
+        supportStatus === statusTypes.WIDELY;
 
     const { badge } = getStatusMessages(supportStatus);
     const dates = getBaselineDates(baseline);
@@ -181,7 +207,12 @@ export const transformToBaselineObject = responseData => {
         badge,
         id,
         supportStatus,
-        implementations: getBrowserImplementationList(implementations),
+        implementations: getBrowserImplementationList(
+            implementations,
+            hasBaseSupport
+                ? implementationTypes.UNKNOWN
+                : implementationTypes.NOT_SUPPORTED,
+        ),
         dates,
         showYear: supportStatus === statusTypes.NEWLY && dates.year !== '',
         specification,
@@ -201,14 +232,15 @@ export const parseBaselineObject = baselineData => {
 
     const { status, versions, date } = baselineData;
 
-    const supportStatus = status || statusTypes.NO_DATA;
+    const supportStatus = getStatusType(status);
 
     const { badge } = getStatusMessages(supportStatus);
-    const dates =
+    const hasBaseSupport =
         supportStatus === statusTypes.NEWLY ||
-        supportStatus === statusTypes.WIDELY
-            ? getBaselineDates({ date })
-            : '';
+        supportStatus === statusTypes.WIDELY;
+    const dates = getBaselineDates({
+        date: hasBaseSupport ? date : '',
+    });
 
     const parsedVersions = parseObjFromStr(versions);
     const implementations = getImplementations(parsedVersions);
@@ -218,7 +250,12 @@ export const parseBaselineObject = baselineData => {
         badge,
         id: null,
         supportStatus,
-        implementations: getBrowserImplementationList(implementations),
+        implementations: getBrowserImplementationList(
+            implementations,
+            hasBaseSupport
+                ? implementationTypes.UNKNOWN
+                : implementationTypes.NOT_SUPPORTED,
+        ),
         dates,
         showYear: supportStatus === statusTypes.NEWLY && dates.year !== '',
         specification: null,
