@@ -2,14 +2,6 @@
 
 This webcomponent follows the [open-wc](https://github.com/open-wc/open-wc) recommendation.
 
-## Local Demo with `web-dev-server`
-
-```bash
-npm start
-```
-
-To run a local development server that serves the basic demo located in `demo/index.html`
-
 ## Usage
 
 ```js
@@ -24,9 +16,58 @@ window.customElements.define('doka-baseline', DokaBaseline);
 <script type="module">
     import './doka-baseline.js';
 </script>
+```
 
+There are two ways to provide the feature data.
+
+1. Fetch data by feature id
+
+Set the group-id attribute to a feature id from the [web-features](https://github.com/web-platform-dx/web-features) dataset.
+The component fetches the actual support data from the [webstatus.dev API](https://api.webstatus.dev/) and displays it, including a loading state while the request is in flight and a "no data" state if the request fails.
+
+```html
 <doka-baseline groupId="text-wrap"></doka-baseline>
 ```
+
+Optional display flags:
+
+- showName — render the feature name;
+- showFeatLink — add a link to the feature page in the web-features explorer;
+- showSpecLinks — add links to the specification (only with the API mode).
+
+```html
+<doka-baseline
+    groupId="text-wrap"
+    showName="true"
+    showFeatLink="true"
+    showSpecLinks="true"
+></doka-baseline>
+```
+
+2. Pass the data via attributes
+
+If you do not want the component to make network requests (for example, on a statically generated page), pass the data yourself:
+
+- `statusInfo` — the baseline status: `limited`, `newly` or `widely`;
+- `dateInfo` — the date the feature reached that status (ISO format, YYYY-MM-DD);
+- `versionsInfo` — a JSON object mapping browser names (chrome, edge, firefox, safari) to the versions that first supported the feature.
+
+```html
+<doka-baseline
+    statusInfo="widely"
+    dateInfo="2023-06-01"
+    versionsInfo='{"chrome":"114","edge":"114","firefox":"115","safari":"16"}'
+>
+</doka-baseline>
+```
+
+## Local Demo with `web-dev-server`
+
+```bash
+npm start
+```
+
+To run a local development server that serves the basic demo located in `demo/index.html` and `demo/tests.html`
 
 ## Linting and formatting
 
