@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en-GB">
+    <head>
+        <meta charset="utf-8" />
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+        />
+        <script type="module" src="../doka-baseline.js"></script>
+        <style>
+            *,
+            *::before,
+            *::after {
+                box-sizing: border-box;
+            }
+
+            html {
+                color-scheme: dark;
+            }
+
+            body {
+                min-height: 100vh;
+                margin: 0;
+                padding: 50px;
+
+                background-color: #18191c;
+                color: #ffffff;
+                font-family: 'Roboto', sans-serif;
+            }
+
+            .container {
+                display: flex;
+                gap: 2rem;
+                flex-wrap: wrap;
+            }
+
+            pre {
+                margin: 0;
+                padding: 0 2rem 0 0;
+                background-color: #25272b;
+            }
+
+            .language-html {
+                font-size: 1rem;
+            }
+
+            .item {
+                flex: 1 1 100%;
+                width: 100%;
+                border: 1px dotted #25272b;
+            }
+
+            doka-baseline {
+                margin-top: 0.5rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <div class="item">
+                Code
+                <pre><code class="language-html">
+    &lt;doka-baseline
+        statusInfo="limited"
+        dateInfo="2026-01-13"
+        versionsInfo='{"chrome":"125","edge":"125","firefox":"147"}'
+    &gt&lt;/doka-baseline&gt
+            </code></pre>
+                <doka-baseline
+                    statusinfo="limited"
+                    dateinfo="2026-01-13"
+                    versionsinfo='{"chrome":"125","edge":"125","firefox":"147"}'
+                ></doka-baseline>
+            </div>
+
+            <div class="item">
+                Code
+                <pre><code class="language-html">
+    &lt;doka-baseline
+        statusInfo="limited"
+        dateInfo="2026-01-13"
+        versionsInfo="${JSON.stringify({ chrome: '114' })}"
+    &gt&lt;/doka-baseline&gt
+            </code></pre>
+                <doka-baseline
+                    status-info="limited"
+                    versions-info="${JSON.stringify({ chrome: '114' })}"
+                    date-info="2023-06-01"
+                ></doka-baseline>
+            </div>
+        </div>
+    </body>
+</html>
