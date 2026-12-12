@@ -477,8 +477,6 @@ export class DokaBaseline extends LitElement {
                 versions: this.versionsInfo,
                 date: this.dateInfo,
             });
-            // TODO: remove debug
-            console.log(':', this.versionsInfo, baselineObj);
             return this.renderBaseline(baselineObj);
         }
 
