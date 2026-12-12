@@ -122,10 +122,11 @@ const getDescription = obj => {
 
     const { fullDate } = dates;
     const { description } = getStatusMessages(supportStatus);
+    const shouldAddLink = id && supportStatus !== statusTypes.NO_DATA;
 
     const result = {
         text: `${description}${fullDate ? ` ${messages.date} ${fullDate}` : '.'}`,
-        ...(supportStatus !== statusTypes.NO_DATA && {
+        ...(shouldAddLink && {
             featureLink: `https://web-platform-dx.github.io/web-features-explorer/features/${id}/`,
             featureLinkText: messages.featureLinkText,
         }),
