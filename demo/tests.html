@@ -37,7 +37,6 @@
             pre {
                 margin: 0;
                 padding: 0 2rem 0 0;
-                background-color: #25272b;
             }
 
             .language-html {
@@ -47,7 +46,9 @@
             .item {
                 flex: 1 1 100%;
                 width: 100%;
-                border: 1px dotted #25272b;
+                margin: 4px;
+                padding: 8px;
+                background-color: #202125;
             }
 
             doka-baseline {
@@ -58,7 +59,7 @@
     <body>
         <div class="container">
             <div class="item">
-                Code
+                Test 1
                 <pre><code class="language-html">
     &lt;doka-baseline
         statusInfo="limited"
@@ -74,7 +75,7 @@
             </div>
 
             <div class="item">
-                Code
+                Test 2
                 <pre><code class="language-html">
     &lt;doka-baseline
         statusInfo="widely"
@@ -88,16 +89,32 @@
             </div>
 
             <div class="item">
-                Code
+                Test 3
                 <pre><code class="language-html">
     &lt;doka-baseline
-        statusInfo="widely"
+        statusInfo="newly"
         versionsInfo='{"chrome":}'
     &gt&lt;/doka-baseline&gt
             </code></pre>
                 <doka-baseline
-                    statusInfo="widely"
+                    statusInfo="newly"
                     versionsInfo='{"chrome": }'
+                ></doka-baseline>
+            </div>
+
+            <div class="item">
+                Test 4
+                <pre><code class="language-html">
+    &lt;doka-baseline
+        statusInfo="limited"
+        versionsInfo='{"firefox": "125", "safari": "16"}'
+        showFeatLink="true"
+    &gt&lt;/doka-baseline&gt
+            </code></pre>
+                <doka-baseline
+                    statusInfo="limited"
+                    versionsInfo='{"firefox": "125", "safari": "16"}'
+                    showFeatLink="true"
                 ></doka-baseline>
             </div>
         </div>
