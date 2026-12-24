@@ -2,7 +2,6 @@ import { html, css, LitElement } from 'lit';
 import { Task } from '@lit/task';
 // eslint-disable-next-line no-unused-vars
 import BaselineIcon from '../libs/baseline-status/baseline-icon';
-import { ICONS as BROWSER_ICONS } from '../libs/baseline-status/browser-icons';
 import { SUPPORT_ICONS } from '../libs/baseline-status/support-icons';
 import {
     transformToBaselineObject,
@@ -198,6 +197,31 @@ export class DokaBaseline extends LitElement {
                 line-height: normal;
             }
 
+            .browser-icon {
+                background-position: 50%;
+                background-repeat: no-repeat;
+                background-size: cover;
+                width: 22px;
+                height: 22px;
+                display: inline-block;
+            }
+
+            .browser-icon.chrome {
+                background-image: url(/icons/chrome.svg);
+            }
+
+            .browser-icon.edge {
+                background-image: url(/icons/edge.svg);
+            }
+
+            .browser-icon.firefox {
+                background-image: url(/icons/firefox.svg);
+            }
+
+            .browser-icon.safari {
+                background-image: url(/icons/safari.svg);
+            }
+
             .support-widely,
             .support-available {
                 color: var(--doka-baseline-widely-color);
@@ -328,7 +352,7 @@ export class DokaBaseline extends LitElement {
 
         return html`
             <span class="browser-support">
-                ${BROWSER_ICONS[id]}
+                <span class="browser-icon ${id}"></span>
                 <browser-support-icon class="support-${status}">
                     ${SUPPORT_ICONS[status]}
                 </browser-support-icon>
