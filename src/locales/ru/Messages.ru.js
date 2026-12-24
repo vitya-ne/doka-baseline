@@ -35,6 +35,7 @@ export const messages = {
     },
     unknownName: 'Неизвестное свойство',
     date: 'начиная с',
+    fromVersion: 'с версии',
     featureLinkText: 'Подробнее',
     specLinkText: 'Спецификация',
 };

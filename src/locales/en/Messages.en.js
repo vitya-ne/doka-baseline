@@ -36,6 +36,7 @@ export const messages = {
     },
     unknownName: 'Unknown feature',
     date: 'since',
+    fromVersion: 'from version',
     featureLinkText: 'Learn more about feature',
     specLinkText: 'Specification',
 };

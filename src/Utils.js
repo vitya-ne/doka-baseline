@@ -107,8 +107,14 @@ const getAriaLabel = obj => {
 
     const labelPart2 = implementations
         .map((browser, index) => {
-            const id = browser.id;
-            return `${messages.supported[id]}: ${messages.supportedStatus[statuses[index]]}.`;
+            const { id, data } = browser;
+            const version = data?.version;
+            const hasVersion =
+                version && statuses[index] === implementationStatusTypes.YES;
+            const versionStr = hasVersion
+                ? `, ${messages.fromVersion} ${version}`
+                : '';
+            return `${messages.supported[id]}: ${messages.supportedStatus[statuses[index]]}${versionStr}.`;
         })
         .join(' ');
 
