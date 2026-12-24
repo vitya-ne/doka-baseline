@@ -13,15 +13,16 @@ export class DokaBaseline extends LitElement {
     static get styles() {
         return css`
             :host {
-                --limited: 34 100% 46%;
+                --limited: 31 100% 39%;
                 --newly: 214 82% 51%;
                 --widely: 137 65% 34%;
                 --no_data: 0 0% 44%;
 
-                --limited-dark: 34 88% 52%;
-                --newly-dark: 217 90% 53%;
-                --widely-dark: 138 69% 38%;
+                --limited-dark: 34 74% 35%;
+                --newly-dark: 218 100% 72%;
+                --widely-dark: 138 49% 51%;
                 --no_data-dark: 0 0% 44%;
+                --color-fade: light-dark(hsl(0 0% 82%), hsl(220 7% 28%));
 
                 --doka-baseline-limited-color: light-dark(
                     hsl(var(--limited)),
@@ -40,18 +41,12 @@ export class DokaBaseline extends LitElement {
                     hsl(var(--no_data-dark))
                 );
 
-                --doka-baseline-bgcolor-limited: light-dark(
-                    hsl(var(--limited) / 0.14),
-                    hsl(var(--limited-dark) / 0.07)
-                );
-                --doka-baseline-bgcolor-newly: light-dark(
-                    hsl(var(--newly) / 0.14),
-                    hsl(var(--newly-dark) / 0.07)
-                );
-                --doka-baseline-bgcolor-widely: light-dark(
-                    hsl(var(--widely) / 0.14),
-                    hsl(var(--widely-dark) / 0.07)
-                );
+                --doka-baseline-limited-badge: light-dark(#ffe6c9, #6b4310);
+                --doka-baseline-limited-text: light-dark(#7a3d00, #ffe3bd);
+                --doka-baseline-newly-badge: light-dark(#dce9ff, #21457f);
+                --doka-baseline-newly-text: light-dark(#0f4bb0, #dbe8ff);
+                --doka-baseline-widely-badge: light-dark(#d6f3de, #1a5530);
+                --doka-baseline-widely-text: light-dark(#0d5a26, #d0f5da);
 
                 --doka-baseline-color-border: light-dark(
                     hsl(0, 0%, 85%),
@@ -75,7 +70,8 @@ export class DokaBaseline extends LitElement {
                 padding: 0 1rem;
                 font-size: var(--doka-baseline-font-size);
                 font-style: normal;
-                border-radius: 8px;
+                border: 1px solid var(--color-fade);
+                border-radius: 6px;
 
                 details[open] {
                     padding-bottom: 1px;
@@ -121,26 +117,23 @@ export class DokaBaseline extends LitElement {
             }
 
             .doka-baseline.limited {
-                background: var(--doka-baseline-bgcolor-limited);
-
                 .badge {
-                    background: var(--doka-baseline-limited-color);
+                    background: var(--doka-baseline-limited-badge);
+                    color: var(--doka-baseline-limited-text);
                 }
             }
 
             .doka-baseline.newly {
-                background: var(--doka-baseline-bgcolor-newly);
-
                 .badge {
-                    background: var(--doka-baseline-newly-color);
+                    background: var(--doka-baseline-newly-badge);
+                    color: var(--doka-baseline-newly-text);
                 }
             }
 
             .doka-baseline.widely {
-                background: var(--doka-baseline-bgcolor-widely);
-
                 .badge {
-                    background: var(--doka-baseline-widely-color);
+                    background: var(--doka-baseline-widely-badge);
+                    color: var(--doka-baseline-widely-text);
                 }
             }
 
@@ -173,14 +166,12 @@ export class DokaBaseline extends LitElement {
                 white-space: nowrap;
                 gap: 0.5rem;
                 line-height: 24px;
-                font-weight: bold;
             }
 
             .badge {
-                padding: 0 0.5rem;
-                text-transform: uppercase;
-                font-size: 12px;
-                border-radius: 4px;
+                padding: 0 10px;
+                font-size: 16px;
+                border-radius: 6px;
                 color: var(--doka-baseline-badge-color);
             }
 
@@ -262,10 +253,9 @@ export class DokaBaseline extends LitElement {
             }
 
             details > summary .open-icon {
-                width: 10px;
-                height: 20px;
-                line-height: normal;
-                margin-left: auto;
+                display: grid;
+                place-items: center;
+                height: 24px;
                 color: inherit;
             }
 
@@ -306,9 +296,27 @@ export class DokaBaseline extends LitElement {
                 }
             }
 
+            @media (width < 550px) {
+                summary {
+                    align-items: flex-start;
+                }
+
+                .status-container {
+                    row-gap: 12px;
+                }
+
+                baseline-icon {
+                    margin-top: 2px;
+                }
+            }
+
             @media (width < 360px) {
                 .doka-baseline {
                     padding: 0 12px;
+                }
+
+                .badge {
+                    font-size: 14px;
                 }
             }
         `;
