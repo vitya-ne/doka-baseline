@@ -252,7 +252,6 @@ export class DokaBaseline extends LitElement {
 
             summary {
                 display: flex;
-                flex-wrap: wrap;
                 align-items: center;
                 justify-content: space-between;
                 gap: 16px;
@@ -294,6 +293,22 @@ export class DokaBaseline extends LitElement {
                     text-decoration-color: var(--doka-baseline-stroke-color);
                     color: var(--doka-baseline-link-color);
                     text-underline-offset: 0.125em;
+                }
+            }
+
+            @media (width < 600px) {
+                summary {
+                    gap: 12px;
+                }
+
+                .browsers {
+                    gap: 8px;
+                }
+            }
+
+            @media (width < 360px) {
+                .doka-baseline {
+                    padding: 0 12px;
                 }
             }
         `;
