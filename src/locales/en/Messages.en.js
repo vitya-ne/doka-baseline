@@ -2,7 +2,7 @@ export const messages = {
     limited: {
         badge: 'Limited availability',
         description:
-            'This feature is not Baseline because it does not work in some of the most widely-used browsers',
+            'Not all widely used browsers, including mobile ones, support this feature.',
     },
     newly: {
         badge: 'Newly available',
