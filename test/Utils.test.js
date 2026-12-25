@@ -123,7 +123,7 @@ describe('parseBaselineObject', () => {
 
         expect(obj.ariaLabel).to.contain(messages.widely.badge);
         expect(obj.ariaLabel).to.contain(
-            `${messages.supported.chrome}: ${messages.supportedStatus.available}.`,
+            `${messages.supported.chrome}: ${messages.supportedStatus.available}, ${messages.fromVersion} 114.`,
         );
         expect(obj.ariaLabel).to.contain(
             `${messages.supported.safari}: ${messages.supportedStatus.no_data}.`,
